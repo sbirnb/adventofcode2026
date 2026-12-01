@@ -1,17 +1,15 @@
 from collections import Counter
-from functools import reduce
 import heapq
 from typing import Iterator
+from math import prod
 
 
 def part1(input_: Iterator[str]) -> int:
-    counts = ((cnt, v) for v, cnt in Counter(map(int, input_)).items())
-    return reduce((lambda product, c2: product * c2[1]), heapq.nlargest(3, counts), 1)
+    return prod(v for v, _ in heapq.nlargest(3, Counter(map(int, input_)).items(), key=lambda x: x[1]))
 
 
 def part2(input_: Iterator[str]) -> int:
-    counts = ((-cnt, v) for v, cnt in Counter(map(int, input_)).items())
-    return reduce((lambda product, c2: product * c2[1]), heapq.nlargest(3, counts), 1)
+    return prod(v for v, _ in heapq.nsmallest(3, Counter(map(int, input_)).items(), key=lambda x: x[1]))
 
 
 if __name__ == '__main__':
