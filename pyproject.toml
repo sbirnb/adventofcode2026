@@ -1,7 +1,17 @@
 [project]
-name = "adventofcode2026"
+name = "aoc2026"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "py-cpuinfo>=9.0.0",
+    "tabulate>=0.10.0",
+]
+
+[project.scripts]
+profile = "aoc_profiler:profile_solutions"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.10.0"]
+build-backend = "uv_build"
